@@ -1,0 +1,131 @@
+======================================================================
+   DATA CLEANING & VISUALIZATION PROJECT — CONSOLE OUTPUT
+======================================================================
+
+── STEP 1: RAW DATASET INFO ──────────────────────────────────────────
+   Shape        : 1030 rows × 12 columns
+   Duplicates   : 29 rows
+   Total Missing: 948 values
+
+   Missing per column:
+   Order_ID               0
+   Date                   0
+   Customer_Age         ████████  83
+   Category             █████████████████  172
+   Product                0
+   Quantity               0
+   Unit_Price           ████████  87
+   Discount_Pct         █████████  92
+   Region               ███████████████████  194
+   Payment_Method         0
+   Customer_Rating      ███████████████████████  233
+   Revenue              ████████  87
+
+── STEP 2: CLEANING OPERATIONS ───────────────────────────────────────
+   ✔ Duplicates removed     : 29
+   ✔ Negative prices fixed  : 5
+   ✔ Age outliers removed   : rows with age > 90
+   ✔ Price outliers (IQR)   : removed above Q3 + 1.5×IQR
+   ✔ Missing values filled  : 948 → 0
+   ✔ Features engineered    : Revenue, Month, Quarter, Weekday
+
+── STEP 3: CLEAN DATASET INFO ────────────────────────────────────────
+   Shape        : 978 rows × 16 columns
+   Missing      : 0
+
+   Data types:
+   Order_ID             str
+   Date                 datetime64[us]
+   Customer_Age         float64
+   Category             str
+   Product              str
+   Quantity             int64
+   Unit_Price           float64
+   Discount_Pct         float64
+   Region               str
+   Payment_Method       str
+   Customer_Rating      float64
+   Revenue              float64
+   Month                str
+   Month_Num            int32
+   Weekday              str
+   Quarter              str
+
+── STEP 4: DESCRIPTIVE STATISTICS ───────────────────────────────────
+       Customer_Age  Unit_Price  Quantity  Discount_Pct   Revenue  Customer_Rating
+count        978.00      978.00    978.00        978.00    978.00           978.00
+mean          43.76      961.16      4.99         18.26   3979.96             2.90
+std           14.17      556.56      2.59         12.39   3479.46             1.28
+min           18.00       10.37      1.00          0.00     20.36             1.00
+25%           32.00      506.44      3.00          7.22   1182.90             2.00
+50%           44.00      933.24      5.00         18.20   3022.51             3.00
+75%           55.00     1404.30      7.00         29.18   5801.08             4.00
+max           69.00     1993.85      9.00         40.00  16980.21             5.00
+
+── STEP 5: REVENUE BY CATEGORY ───────────────────────────────────────
+             Total Revenue  Avg Revenue  Orders
+Category                                       
+Furniture        731206.31      4062.26     180
+Sports           676735.17      3845.09     176
+Clothing         657195.88      3911.88     168
+Unknown          656345.92      4026.66     163
+Food             597264.26      4328.00     138
+Electronics      573649.17      3749.34     153
+
+── STEP 6: REVENUE BY REGION ─────────────────────────────────────────
+         Total Revenue  Avg Revenue  Orders
+Region                                     
+East         812765.17      4125.71     197
+South        805211.37      3627.08     222
+West         793414.10      4197.96     189
+North        748140.04      3937.58     190
+Unknown      732866.04      4071.48     180
+
+── STEP 7: MONTHLY REVENUE ───────────────────────────────────────────
+   Jan  $  372,365.28  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+   Feb  $  326,458.48  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+   Mar  $  358,070.45  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+   Apr  $  368,932.13  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+   May  $  357,059.15  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+   Jun  $  356,963.31  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+   Jul  $  368,218.80  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+   Aug  $  360,688.98  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+   Sep  $  329,360.40  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+   Oct  $  233,243.85  ▓▓▓▓▓▓▓▓▓▓▓
+   Nov  $  252,427.34  ▓▓▓▓▓▓▓▓▓▓▓▓
+   Dec  $  208,608.53  ▓▓▓▓▓▓▓▓▓▓
+
+── STEP 8: PAYMENT METHOD DISTRIBUTION ───────────────────────────────
+   Cash              257 orders  (26.3%)  █████████████
+   Credit Card       255 orders  (26.1%)  █████████████
+   Debit Card        235 orders  (24.0%)  ████████████
+   UPI               231 orders  (23.6%)  ███████████
+
+── STEP 9: TOP 5 PRODUCTS BY REVENUE ─────────────────────────────────
+   #1  Headphones       $  424,868.80
+   #2  T-Shirt          $  422,113.19
+   #3  Shoes            $  408,112.52
+   #4  Chair            $  406,513.52
+   #5  Rice             $  388,656.81
+
+── STEP 10: CORRELATION MATRIX ───────────────────────────────────────
+              Customer_Age  Quantity  Unit_Price  Discount_Pct  Revenue
+Customer_Age         1.000     0.027       0.026        -0.031    0.046
+Quantity             0.027     1.000       0.041        -0.005    0.616
+Unit_Price           0.026     0.041       1.000        -0.030    0.693
+Discount_Pct        -0.031    -0.005      -0.030         1.000   -0.199
+Revenue              0.046     0.616       0.693        -0.199    1.000
+
+── FINAL SUMMARY ─────────────────────────────────────────────────────
+   Total Revenue     : $   3,892,396.71
+   Avg Order Value   : $       3,979.96
+   Max Order Value   : $      16,980.21
+   Min Order Value   : $          20.36
+   Best Category     : Furniture
+   Best Region       : East
+   Best Month        : January
+   Avg Customer Rating: 2.90 / 5.0
+
+======================================================================
+   ✅  Project Complete — 7 Visualizations + Clean Dataset Saved
+======================================================================
